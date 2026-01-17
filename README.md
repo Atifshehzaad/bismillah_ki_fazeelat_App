@@ -1,16 +1,34 @@
-# bismillah_ki_fazeelat
+# Bismillah Ki Fazeelat - Flutter Project
 
-A new Flutter project.
+This is a Flutter application focusing on the virtues of Bismillah.
 
-## Getting Started
+## Technical Details
 
-This project is a starting point for a Flutter application.
+- **Framework**: Flutter (Dart)
+- **Minimum Android SDK**: 21
+- **Package Name**: `com.atifshahzad.bismillah_ki_fazeelat`
+- **Signing**: Uses `upload-keystore.jks` with configuration in `key.properties`.
 
-A few resources to get you started if this is your first Flutter project:
+## Key Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- **Localization**: Supports Urdu and English (primary content in Urdu).
+- **Theming**: Light/Dark mode support with Gold/Teal accents.
+- **State Management**: Provider.
+- **Architecture**: MVVM-like structure (Screens, Providers, Models, Data).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Setup
+
+1. Clone the repository.
+2. Add `key.properties` to the `android/` directory (ask developer for credentials).
+3. Run `flutter pub get`.
+4. Run `flutter run`.
+
+## Build for Release
+
+To generate the App Bundle (.aab) for Play Store:
+
+```bash
+flutter build appbundle
+```
+
+The output will be in `build/app/outputs/bundle/release/app-release.aab`.

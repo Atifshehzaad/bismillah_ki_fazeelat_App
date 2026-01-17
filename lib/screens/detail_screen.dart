@@ -86,7 +86,7 @@ class _DetailScreenState extends State<DetailScreen> {
           controller: _commentController,
           maxLines: 5,
           decoration: const InputDecoration(
-            hintText: 'Enter your message here...',
+            hintText: 'اپنا پیغام درج کریں۔۔۔',
             border: OutlineInputBorder(),
           ),
         ),
@@ -168,7 +168,11 @@ class _DetailScreenState extends State<DetailScreen> {
                       _showFeedbackDialog(context, 'Report Error');
                       break;
                     case 'Feedback':
-                      _showFeedbackDialog(context, 'Send Feedback');
+                      // _showFeedbackDialog(context, 'Send Feedback');
+                      launchUrl(
+                        Uri.parse('market://details?id=com.atifshahzad.bismillah_ki_fazeelat'),
+                        mode: LaunchMode.externalApplication,
+                      );
                       break;
                     case 'Fullscreen':
                       _toggleFullscreen();

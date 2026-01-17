@@ -4,6 +4,7 @@ import '../constants/app_colors.dart';
 import '../screens/settings_screen.dart';
 import '../screens/about_screen.dart';
 import '../screens/bookmarks_screen.dart';
+import '../screens/more_apps_screen.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -71,7 +72,10 @@ class AppDrawer extends StatelessWidget {
             title: const Text('Rate App / ریٹ ایپ'),
             onTap: () {
               Navigator.pop(context);
-              // launchUrl(Uri.parse('market://details?id=com.example.bismillah_ki_fazeelat'));
+              launchUrl(
+                Uri.parse('market://details?id=com.atifshahzad.bismillah_ki_fazeelat'),
+                mode: LaunchMode.externalApplication,
+              );
             },
           ),
           ListTile(
@@ -79,7 +83,7 @@ class AppDrawer extends StatelessWidget {
             title: const Text('More Apps / مزید ایپس'),
             onTap: () {
               Navigator.pop(context);
-              // launchUrl(Uri.parse('https://play.google.com/store/apps/developer?id=...'));
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const MoreAppsScreen()));
             },
           ),
         ],

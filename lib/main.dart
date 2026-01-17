@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'constants/app_theme.dart';
 import 'constants/app_colors.dart';
 import 'screens/splash_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'screens/home_screen.dart';
 import 'providers/settings_provider.dart';
 import 'providers/bookmark_provider.dart';
@@ -50,7 +51,7 @@ class MyApp extends StatelessWidget {
       home: IslamicSplashScreen(
         themeColor: AppColors.goldAccent,
         logoAssetPath: 'assets/images/logo.png',
-        nextScreen: const HomeScreen(),
+        nextScreen: const WelcomeScreen(),
       ),
     );
       },
