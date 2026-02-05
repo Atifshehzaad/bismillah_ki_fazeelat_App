@@ -5,6 +5,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+import java.util.Properties
+import java.io.FileInputStream
+
 android {
     namespace = "com.atifshahzad.bismillah_ki_fazeelat"
     compileSdk = flutter.compileSdkVersion
@@ -32,21 +35,24 @@ android {
 
     signingConfigs {
         create("release") {
-            val keyPropertiesFile = rootProject.file("key.properties")
-            if (keyPropertiesFile.exists()) {
-                val keyProperties = java.util.Properties()
-                keyProperties.load(java.io.FileInputStream(keyPropertiesFile))
-                keyAlias = keyProperties.getProperty("keyAlias")
-                keyPassword = keyProperties.getProperty("keyPassword")
-                storeFile = keyProperties.getProperty("storeFile")?.let { file(it) }
-                storePassword = keyProperties.getProperty("storePassword")
-            }
+             val keyPropertiesFile = rootProject.file("key.properties")
+             if (keyPropertiesFile.exists()) {
+                 val keyProperties = Properties()
+                 keyProperties.load(FileInputStream(keyPropertiesFile))
+                 keyAlias = keyProperties.getProperty("keyAlias")
+                 keyPassword = keyProperties.getProperty("keyPassword")
+                 storeFile = keyProperties.getProperty("storeFile")?.let { file(it) }
+                 storePassword = keyProperties.getProperty("storePassword")
+             }
         }
     }
 
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }

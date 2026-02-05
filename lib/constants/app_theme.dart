@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTheme {
@@ -9,12 +8,14 @@ class AppTheme {
 
   static const TextStyle arabicTextStyle = TextStyle(
     fontFamily: 'AlMushaf',
+    fontFamilyFallback: ['Noorehira', 'Arial', 'sans-serif'],
     fontSize: 28,
     height: 1.6,
   );
 
   static const TextStyle urduTextStyle = TextStyle(
     fontFamily: 'Jameel Noori Nastaleeq',
+    fontFamilyFallback: ['Noto Nastaliq Urdu', 'Arial', 'sans-serif'],
     fontSize: 22,
     height: 2.0,
   );
@@ -28,7 +29,6 @@ class AppTheme {
         primary: AppColors.goldAccent,
         surface: AppColors.surfaceColor,
         onSurface: AppColors.textPrimary,
-        background: AppColors.primaryBackground,
       ),
       fontFamily: fontFamily.isEmpty ? 'Jameel Noori Nastaleeq' : fontFamily,
       textTheme: TextTheme(
@@ -58,7 +58,6 @@ class AppTheme {
         primary: AppColors.goldAccent,
         surface: AppColors.lightSurface,
         onSurface: AppColors.lightTextPrimary,
-        background: AppColors.lightBackground,
       ),
       fontFamily: fontFamily.isEmpty ? 'Jameel Noori Nastaleeq' : fontFamily,
       textTheme: TextTheme(

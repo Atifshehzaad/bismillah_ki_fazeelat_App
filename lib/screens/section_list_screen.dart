@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/content_model.dart';
-import '../constants/app_colors.dart';
 import '../constants/app_theme.dart';
 import 'detail_screen.dart';
 
@@ -27,7 +26,7 @@ class SectionListScreen extends StatelessWidget {
               style: AppTheme.urduTextStyle.copyWith(fontWeight: FontWeight.bold, fontSize: 18),
             ),
             subtitle: Text(
-              item.body.substring(0, item.body.length > 50 ? 50 : item.body.length) + "...",
+              "${item.body.substring(0, item.body.length > 50 ? 50 : item.body.length)}...",
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

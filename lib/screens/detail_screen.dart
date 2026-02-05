@@ -77,13 +77,13 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   void _showFeedbackDialog(BuildContext context, String title) {
-    final TextEditingController _commentController = TextEditingController();
+    final TextEditingController commentController = TextEditingController();
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(title),
         content: TextField(
-          controller: _commentController,
+          controller: commentController,
           maxLines: 5,
           decoration: const InputDecoration(
             hintText: 'اپنا پیغام درج کریں۔۔۔',
@@ -98,7 +98,7 @@ class _DetailScreenState extends State<DetailScreen> {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(ctx);
-              _sendEmail('$title - Bismillah App', _commentController.text);
+              _sendEmail('$title - Bismillah App', commentController.text);
             },
             child: const Text('Send'),
           ),
@@ -223,6 +223,7 @@ class _DetailScreenState extends State<DetailScreen> {
                       child: Text(
                         widget.item.arabicText!,
                         textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
                         style: AppTheme.arabicTextStyle.copyWith(
                           fontSize: settings.fontSize + 8,
                           color: AppColors.goldAccent,
@@ -233,6 +234,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   Text(
                     widget.item.body,
                     textAlign: TextAlign.justify,
+                    textDirection: TextDirection.rtl,
                     style: AppTheme.urduTextStyle.copyWith(
                       fontSize: settings.fontSize,
                       height: 1.8,

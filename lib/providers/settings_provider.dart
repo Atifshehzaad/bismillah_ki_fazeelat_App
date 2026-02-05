@@ -15,10 +15,10 @@ class SettingsProvider with ChangeNotifier {
   String get fontFamily => _fontFamily;
 
   SettingsProvider() {
-    _loadSettings();
+    loadSettings();
   }
 
-  void _loadSettings() async {
+  Future<void> loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
     _fontSize = prefs.getDouble('fontSize') ?? 18.0;
     _stayAwake = prefs.getBool('stayAwake') ?? false;

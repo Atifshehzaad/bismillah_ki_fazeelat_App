@@ -6,20 +6,30 @@ import 'constants/app_theme.dart';
 import 'constants/app_colors.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
-import 'screens/home_screen.dart';
 import 'providers/settings_provider.dart';
 import 'providers/bookmark_provider.dart';
 
-void main() {
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => SettingsProvider()),
-        ChangeNotifierProvider(create: (_) => BookmarkProvider()),
-      ],
-      child: const MyApp(),
-    ),
-  );
+void main() async { // Make main async
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // Create and initialize SettingsProvider
+  final settingsProvider = SettingsProvider();
+  await settingsProvider.loadSettings();
+
+  try {
+    runApp(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: settingsProvider), // Use .value constructor
+          ChangeNotifierProvider(create: (_) => BookmarkProvider()),
+        ],
+        child: const MyApp(),
+      ),
+    );
+  } catch (e, stackTrace) {
+    debugPrint('Error initializing app: $e');
+    debugPrint('Stack trace: $stackTrace');
+  }
 }
 
 class MyApp extends StatelessWidget {

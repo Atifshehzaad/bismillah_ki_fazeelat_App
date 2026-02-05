@@ -16,7 +16,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   void initState() {
     super.initState();
     // Logic: Wait 3 seconds then route to home
-    Timer(const Duration(seconds: 3), () {
+    Timer(const Duration(seconds: 2), () {
       if (mounted) {
         Navigator.pushReplacement(
           context,
@@ -84,7 +84,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     child: const CircleAvatar(
                       radius: 60,
                       backgroundColor: Colors.white,
-                      backgroundImage: AssetImage('assets/images/logo.png'), 
+                      backgroundImage: AssetImage('assets/images/logo.png'),
                     ),
                   ),
 

@@ -20,7 +20,7 @@ class MoreAppsScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppTheme.urduTextStyle.copyWith(
               fontSize: 24,
-              color: AppColors.textPrimary,
+              color: Colors.black26,
               fontWeight: FontWeight.bold,
             ),
           ),
